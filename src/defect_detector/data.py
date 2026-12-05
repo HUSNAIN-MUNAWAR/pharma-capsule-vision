@@ -7,8 +7,7 @@ import hashlib
 import json
 import logging
 import random
-from collections import Counter
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -220,12 +219,16 @@ def _duplicate_groups(samples: Sequence[Sample]) -> dict[str, list[Sample]]:
         try:
             digest = hashlib.sha256(sample.path.read_bytes()).hexdigest()
         except OSError as exc:
-            raise InvalidImageError(f"Unable to read image for split validation: {sample.path}") from exc
+            raise InvalidImageError(
+                f"Unable to read image for split validation: {sample.path}"
+            ) from exc
         groups[digest].append(sample)
     for digest, group in groups.items():
         if len({sample.label for sample in group}) > 1:
             paths = ", ".join(str(sample.path) for sample in group)
-            raise DatasetError(f"Exact duplicate image bytes have conflicting labels: {paths} (sha256={digest})")
+            raise DatasetError(
+                f"Exact duplicate image bytes have conflicting labels: {paths} (sha256={digest})"
+            )
     return groups
 
 
@@ -250,10 +253,15 @@ def _split_without_duplicate_leakage(
     random.Random(seed).shuffle(ordered)
     ordered.sort(key=len, reverse=True)
     for group in ordered:
-        def score(name: str) -> tuple[float, int]:
+
+        def score(name: str, group: list[Sample] = group) -> tuple[float, int]:
             proposed_size = len(buckets[name]) + len(group)
             size_error = abs(proposed_size - targets[name])
-            missing_class_bonus = sum(1 for label in range(len(CLASS_NAMES)) if counts[name][label] == 0 and any(item.label == label for item in group))
+            missing_class_bonus = sum(
+                1
+                for label in range(len(CLASS_NAMES))
+                if counts[name][label] == 0 and any(item.label == label for item in group)
+            )
             return (size_error - missing_class_bonus * len(samples), proposed_size)
 
         destination = min(split_names, key=score)
@@ -261,7 +269,9 @@ def _split_without_duplicate_leakage(
         counts[destination].update(item.label for item in group)
 
     if any(counts[name][label] == 0 for name in split_names for label in range(len(CLASS_NAMES))):
-        raise DatasetError("Exact-duplicate group constraints cannot provide every class in every split")
+        raise DatasetError(
+            "Exact-duplicate group constraints cannot provide every class in every split"
+        )
     return {name: sorted(items, key=lambda item: str(item.path)) for name, items in buckets.items()}
 
 
