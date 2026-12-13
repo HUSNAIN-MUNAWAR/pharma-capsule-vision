@@ -23,6 +23,11 @@ The following is the full one-minute dataset-matched capsule-belt animation. It 
 
 ![Industrial capsule inspection dashboard](artifacts/dashboard/inspection-console.png)
 
+Responsive browser evidence from the local console (captured with Playwright at 1440px and 390px widths):
+
+![Responsive desktop dashboard evidence](artifacts/dashboard/ui-qa-desktop.png)
+![Responsive mobile dashboard evidence](artifacts/dashboard/ui-qa-mobile.png)
+
 ## Table of contents
 
 - [Live pipeline evidence](#live-pipeline-evidence)
