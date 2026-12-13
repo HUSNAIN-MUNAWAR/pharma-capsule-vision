@@ -22,6 +22,7 @@ function updateVideoUi() {
   if (video.ended) videoState.textContent = "RUN COMPLETE";
   else if (video.paused) videoState.textContent = video.currentTime ? "PAUSED" : "READY TO PLAY";
   else videoState.textContent = "PLAYING FULL RUN";
+  playButton.setAttribute("aria-label", video.paused || video.ended ? "Play annotated video" : "Pause annotated video");
   videoFrame.classList.toggle("is-playing", !video.paused && !video.ended);
 }
 
