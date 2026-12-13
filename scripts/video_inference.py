@@ -16,7 +16,11 @@ from typing import Any
 
 import cv2
 
-from defect_detector.inference import Predictor
+from _bootstrap import ensure_local_source
+
+ensure_local_source()
+
+from defect_detector.inference import Predictor  # noqa: E402
 
 
 def run_video_inference(

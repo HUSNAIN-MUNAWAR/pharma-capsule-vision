@@ -8,11 +8,15 @@ import json
 import time
 from pathlib import Path
 
-from defect_detector.data import discover_samples
-from defect_detector.evaluation import evaluate_checkpoint
-from defect_detector.logging_config import configure_logging
-from defect_detector.model import build_model
-from defect_detector.training import TrainingConfig, train_model
+from _bootstrap import ensure_local_source
+
+ensure_local_source()
+
+from defect_detector.data import discover_samples  # noqa: E402
+from defect_detector.evaluation import evaluate_checkpoint  # noqa: E402
+from defect_detector.logging_config import configure_logging  # noqa: E402
+from defect_detector.model import build_model  # noqa: E402
+from defect_detector.training import TrainingConfig, train_model  # noqa: E402
 
 
 def main() -> None:

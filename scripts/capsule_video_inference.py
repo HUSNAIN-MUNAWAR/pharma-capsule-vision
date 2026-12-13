@@ -20,8 +20,12 @@ from typing import Any
 
 import cv2
 
-from defect_detector.inference import Predictor
-from defect_detector.video import CapsuleBox, detect_capsules
+from _bootstrap import ensure_local_source
+
+ensure_local_source()
+
+from defect_detector.inference import Predictor  # noqa: E402
+from defect_detector.video import CapsuleBox, detect_capsules  # noqa: E402
 
 SOURCE_VIDEO_URL = "https://www.youtube.com/watch?v=hmEHlahGjD8"
 SOURCE_VIDEO_TITLE = "Conveyor with Gelatin Capsules | Stock Footage - Videohive"

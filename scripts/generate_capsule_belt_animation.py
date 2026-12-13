@@ -21,7 +21,11 @@ import cv2
 import numpy as np
 from PIL import Image
 
-from defect_detector.inference import Prediction, Predictor
+from _bootstrap import ensure_local_source
+
+ensure_local_source()
+
+from defect_detector.inference import Prediction, Predictor  # noqa: E402
 
 CANVAS_SIZE = (1280, 720)
 LANE_Y = (185, 350, 515)

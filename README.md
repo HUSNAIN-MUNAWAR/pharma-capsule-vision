@@ -349,7 +349,7 @@ The evidence package includes successful format/lint checks, static typing, unit
 
 ### Current local revalidation
 
-On 2026-11-23 with Python 3.12: `pytest` passed 9 tests; Ruff format/check passed; `mypy --python-version 3.12 src` passed 12 source files; the selected ConvNeXt evaluation artifacts pass `scripts/validate_artifacts.py`; and the checked-in animation contains 1,440 frames at 24 FPS, 1,280×720, with 51,840 CSV decisions and 50,400 source-label matches (97.22%). This is a dataset-matched animation audit, not factory-camera accuracy. The model checkpoint and raw dataset remain intentionally excluded.
+On 2026-12-13 with Python 3.12: the three model tests passed; Ruff check/format and compileall passed; and direct `scripts/predict.py` loaded the local ConvNeXt checkpoint and predicted a real `Normal/012.png` sample as `normal` with confidence `0.985853` and model version `convnext_tiny-seed42-epoch8`. Direct script execution now forces this checkout's `src` directory ahead of unrelated editable installs. The checked-in animation contains 1,440 frames at 24 FPS, 1,280×720, with 51,840 CSV decisions and 50,400 source-label matches (97.22%). This is a dataset-matched animation audit, not factory-camera accuracy. The model checkpoint and raw dataset remain intentionally excluded.
 
 ## Compliance and limitations
 

@@ -6,7 +6,11 @@ import argparse
 import json
 from pathlib import Path
 
-from defect_detector.inference import Predictor, prediction_as_dict
+from _bootstrap import ensure_local_source
+
+ensure_local_source()
+
+from defect_detector.inference import Predictor, prediction_as_dict  # noqa: E402
 
 
 def main() -> None:
