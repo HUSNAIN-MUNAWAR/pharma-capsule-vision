@@ -95,7 +95,7 @@ flowchart LR
     L --> M
 ```
 
-The training, rendering, and serving paths are separated. The API loads an immutable checkpoint at startup; it never silently retrains or downloads weights during a request. The dashboard consumes the service contract and versioned evidence artifacts instead of embedding training logic.
+The training, rendering, and serving paths are separated. The API loads an immutable checkpoint at startup; it never silently retrains or downloads weights during a request. The dashboard presents versioned evidence artifacts, while API clients use the separate service contract; the static console does not claim live model readiness.
 
 ### End-to-end sequence
 
@@ -309,7 +309,7 @@ The API validates content type, payload size, image readability, model readiness
 
 ## Industrial dashboard
 
-The dashboard is a static operator-facing console served from the repository root. It presents the selected image benchmark, the dataset-matched object animation, green/red per-capsule overlays, the held-out confusion matrix, the animation-set audit, and direct evidence links.
+The dashboard is a static operator-facing evidence console served from the repository root. It presents the selected image benchmark, the dataset-matched object animation, green/red per-capsule overlays, the held-out confusion matrix, the animation-set audit, and direct evidence links. It does not call `/health`, `/ready`, or `/predict`; run the FastAPI service separately when live inference is required.
 
 ```powershell
 python scripts/serve_dashboard.py --port 8765
