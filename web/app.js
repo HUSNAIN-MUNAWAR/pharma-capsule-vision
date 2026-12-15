@@ -6,6 +6,8 @@ const videoState = document.getElementById("videoState");
 const progressFill = document.getElementById("progressFill");
 const timecode = document.getElementById("timecode");
 const clock = document.getElementById("clock");
+const videoError = document.getElementById("videoError");
+const retryButton = document.getElementById("retryButton");
 
 function formatTime(seconds) {
   if (!Number.isFinite(seconds)) return "00:00";
@@ -15,6 +17,7 @@ function formatTime(seconds) {
 }
 
 function updateVideoUi() {
+  if (!videoError.hidden) return;
   const duration = video.duration || 0;
   const progress = duration ? (video.currentTime / duration) * 100 : 0;
   progressFill.style.width = `${progress}%`;
@@ -26,6 +29,25 @@ function updateVideoUi() {
   videoFrame.classList.toggle("is-playing", !video.paused && !video.ended);
 }
 
+function setVideoError() {
+  video.pause();
+  videoState.textContent = "SOURCE UNAVAILABLE";
+  videoError.hidden = false;
+  videoFrame.classList.remove("is-playing");
+  videoFrame.classList.add("has-error");
+  playButton.disabled = true;
+  restartButton.disabled = true;
+  playButton.setAttribute("aria-label", "Video source unavailable");
+}
+
+function clearVideoError() {
+  videoError.hidden = true;
+  videoFrame.classList.remove("has-error");
+  playButton.disabled = false;
+  restartButton.disabled = false;
+  updateVideoUi();
+}
+
 function toggleVideo() {
   if (video.paused || video.ended) video.play();
   else video.pause();
@@ -34,6 +56,11 @@ function toggleVideo() {
 playButton.addEventListener("click", toggleVideo);
 video.addEventListener("click", toggleVideo);
 restartButton.addEventListener("click", () => { video.currentTime = 0; video.play(); });
+retryButton.addEventListener("click", () => {
+  clearVideoError();
+  video.load();
+});
+video.addEventListener("error", setVideoError);
 ["loadedmetadata", "timeupdate", "play", "pause", "ended"].forEach((eventName) => video.addEventListener(eventName, updateVideoUi));
 
 function updateClock() {

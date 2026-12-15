@@ -107,6 +107,11 @@
                 <span class="overlay-label"><i></i>ANNOTATION ACTIVE</span>
                 <span id="videoState">READY TO PLAY</span>
               </div>
+              <div id="videoError" class="video-error" role="alert" hidden>
+                <strong>Video source unavailable</strong>
+                <span>The annotated run could not be loaded from the evidence package.</span>
+                <button id="retryButton" class="text-button" type="button">↻ Retry source</button>
+              </div>
               <button id="playButton" class="play-button" type="button" aria-label="Play annotated video">▶</button>
             </div>
             <div class="video-controls-row">
