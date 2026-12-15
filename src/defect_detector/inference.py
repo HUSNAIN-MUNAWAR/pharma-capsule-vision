@@ -38,25 +38,38 @@ class Predictor:
         self.checkpoint_path = checkpoint_path.resolve()
         self.device = resolve_device(device_name)
         try:
-            self.checkpoint: dict[str, Any] = torch.load(
+            checkpoint = torch.load(
                 self.checkpoint_path, map_location=self.device, weights_only=False
             )
-        except (OSError, RuntimeError, ValueError) as exc:
+        except Exception as exc:  # torch exposes several format-specific load errors.
             raise ModelArtifactError(f"Unable to load checkpoint: {checkpoint_path}") from exc
-        class_names = tuple(self.checkpoint.get("class_names", []))
+        if not isinstance(checkpoint, dict):
+            raise ModelArtifactError("Checkpoint must contain a metadata mapping")
+        self.checkpoint = checkpoint
+        try:
+            class_names = tuple(self.checkpoint.get("class_names", []))
+            image_size = int(self.checkpoint.get("image_size", 224))
+            threshold = float(self.checkpoint.get("threshold", 0.5))
+        except (TypeError, ValueError) as exc:
+            raise ModelArtifactError("Checkpoint metadata is invalid") from exc
         if class_names != CLASS_NAMES:
             raise ModelArtifactError(f"Checkpoint classes must be {CLASS_NAMES}, got {class_names}")
         model_name = str(self.checkpoint.get("model", ""))
-        image_size = int(self.checkpoint.get("image_size", 224))
         if not model_name or image_size <= 0:
             raise ModelArtifactError("Checkpoint is missing model metadata")
-        self.model = build_model(
-            model_name, num_classes=len(CLASS_NAMES), pretrained=False, freeze_backbone=False
-        ).to(self.device)
-        self.model.load_state_dict(self.checkpoint["state_dict"])
+        state_dict = self.checkpoint.get("state_dict")
+        if not isinstance(state_dict, dict):
+            raise ModelArtifactError("Checkpoint is missing model weights")
+        try:
+            self.model = build_model(
+                model_name, num_classes=len(CLASS_NAMES), pretrained=False, freeze_backbone=False
+            ).to(self.device)
+            self.model.load_state_dict(state_dict)
+        except (KeyError, RuntimeError, TypeError, ValueError) as exc:
+            raise ModelArtifactError(f"Unable to initialize model: {checkpoint_path}") from exc
         self.model.eval()
         self.transform = build_transform(image_size, training=False)
-        self.threshold = float(self.checkpoint.get("threshold", 0.5))
+        self.threshold = threshold
         self.model_version = str(self.checkpoint.get("model_version", self.checkpoint_path.stem))
         LOGGER.info(
             "Loaded model=%s version=%s device=%s", model_name, self.model_version, self.device
