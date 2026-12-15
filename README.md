@@ -354,7 +354,7 @@ The evidence package includes successful format/lint checks, static typing, unit
 
 ### Current local revalidation
 
-On 2026-12-13 with Python 3.12: the full 10-test suite passed in 134.08 seconds; Ruff check/format and compileall passed; and direct `scripts/predict.py` loaded the local ConvNeXt checkpoint and predicted a real `Normal/012.png` sample as `normal` with confidence `0.985853` and model version `convnext_tiny-seed42-epoch8`. Direct script execution now forces this checkout's `src` directory ahead of unrelated editable installs. The checked-in animation contains 1,440 frames at 24 FPS, 1,280×720, with 51,840 CSV decisions and 50,400 source-label matches (97.22%). This is a dataset-matched animation audit, not factory-camera accuracy. The model checkpoint and raw dataset remain intentionally excluded.
+On 2026-12-15 with Python 3.12: the current 11-test suite passed in 26.37 seconds; Ruff check/format, compileall, and JavaScript syntax checks passed; and direct `scripts/predict.py` loaded the local ConvNeXt checkpoint and predicted a real `Normal/001.png` sample as `normal` with confidence `0.999789` and model version `convnext_tiny-seed42-epoch8`. Direct script execution now forces this checkout's `src` directory ahead of unrelated editable installs. The checked-in animation contains 1,440 frames at 24 FPS, 1,280×720, with 51,840 CSV decisions and 50,400 source-label matches (97.22%). This is a dataset-matched animation audit, not factory-camera accuracy. The model checkpoint and raw dataset remain intentionally excluded.
 
 ## Compliance and limitations
 
